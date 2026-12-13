@@ -126,6 +126,36 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 .feedback-note a{color:#14283C;margin:0;padding:0;display:inline;min-width:0}
 .feedback-note a::after{content:none}
 .editor .feedback-note{margin:12px 0 14px}
+
+#work .evidence-plot {
+  margin: 12px 0 16px;
+}
+
+#work .evidence-plot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#decision .metric-plots {
+  display: grid;
+  gap: 18px;
+  margin: 16px 0;
+}
+
+#decision .metric-plots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#obstacle .summary-table {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 16px 0;
+}
+
 </style></head><body>
 <header class="editor"><h1>Build your Interactive Poster</h1><p>Click your name, concentration, claim, or card text to change it, and open each card to fill in what’s inside. Your changes are kept only in this browser tab, so download your poster before you close it. To keep working later, open the file you downloaded. Fill in all three cards for your first version. You’ll come back to the decision card in “Reflection on my decisions”. To submit, upload the HTML file you downloaded. That file is your Interactive Poster.</p><p class="feedback-note">This is the first semester we are using Interactive Posters, so these samples and this template are a first version for us too. If something is confusing, or you have an idea that would make the poster work better for you, please email either of us. We will keep improving it with your suggestions.</p><button id="download" type="button">Download my edited poster</button><button id="present" type="button">Preview presentation</button><span id="status" role="status">Opened downloaded copy. Download again after editing.</span></header>
 <div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span class="slot name" contenteditable="plaintext-only" aria-label="Student name">Timothy Felde</span><span class="slot conc" contenteditable="plaintext-only" aria-label="Concentration">Data Science</span></div></header>
@@ -135,9 +165,9 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 <div class="card decision"><span class="step">Decision</span><p class="line" contenteditable="plaintext-only" aria-label="Decision title">Compare several candidate metrics instead of selecting one from literature alone</p><p class="sub"><b>Because:</b> <span contenteditable="plaintext-only" aria-label="Decision summary">A metric may look promising in a paper, but still disagree with what listeners hear</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
 <div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" contenteditable="plaintext-only" aria-label="Obstacle or open question title">Same and different sounds often have overlapping distances</p><p class="sub"><b>What I did or will try:</b> <span contenteditable="plaintext-only" aria-label="Obstacle or open question summary">Train a twin network to learn a better representation of audio that can separate alike sounds from different sounds</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
 </section><p class="now" contenteditable="plaintext-only" aria-label="Current status">Where it stands: [what is finished, and what isn’t yet]</p></main></div></div>
-<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p contenteditable="plaintext-only" aria-label="The work evidence">Percentage of "Same" responses below threshold: 24.10% (20/83)
-Percentage of "Different" responses above threshold: 95.21% (159/167)
-</p><label>Evidence link <input class="evidence-link" type="url" placeholder="https://…" aria-label="The work evidence link" value="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/log-Mel_RMS_plot.png"></label><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/log-Mel_RMS_plot.png">Open evidence</a></p></div><h3>What I’m still not sure about</h3><p contenteditable="plaintext-only" aria-label="The work interpretation">There is an open-ended question about how a distance metric's meaning changes when it comes to sounds that are completely different. For example, it's easier to assign distance to sounds that are close, but somewhat distinct, whereas with two sounds that are completely different, humans do not generally assign distance values, they just intuitively know that they are different.</p><h3>How I worked with AI</h3><p contenteditable="plaintext-only" aria-label="AI process">I used AI to find different research papers, and I reviewed these papers myself to find candidate metrics to analyze. I also used AI to generate code for my Python notebook, which I then reviewed and modified as needed.
+<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p contenteditable="plaintext-only" aria-label="The work evidence">Ideally, we want to see all same responses below the threshold, and all different responses above the threshold. "Current threshold" is a value we found in previous work; "fitted threshold" is a value we found by calculating balanced agreement, which maximizes the number of same responses below threshold and different responses above threshold.</p><figure class="evidence-plot">
+  <img src="imgs/log-Mel_RMS_plot.png" alt="Log-Mel RMS distances grouped by same and different listening-test responses. The groups overlap. The current threshold is 0.742960 and the fitted threshold is 0.929358.">
+</figure><label>Evidence link <input class="evidence-link" type="url" placeholder="https://…" aria-label="The work evidence link" value="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/log-Mel_RMS_plot.png"></label><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/log-Mel_RMS_plot.png">Open evidence</a></p></div><h3>What I’m still not sure about</h3><p contenteditable="plaintext-only" aria-label="The work interpretation">There is an open-ended question about how a distance metric's meaning changes when it comes to sounds that are completely different. For example, it's easier to assign distance to sounds that are close, but somewhat distinct, whereas with two sounds that are completely different, humans do not generally assign distance values, they just intuitively know that they are different.</p><h3>How I worked with AI</h3><p contenteditable="plaintext-only" aria-label="AI process">I used AI to find different research papers, and I reviewed these papers myself to find candidate metrics to analyze. I also used AI to generate code for my Python notebook, which I then reviewed and modified as needed.
 </p></div></dialog>
 <dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p contenteditable="plaintext-only" aria-label="Decision evidence">I reviewed the following research papers and selected 4 candidate metrics to analyze, along with 2 other metrics not found in the literature.
 
@@ -149,9 +179,30 @@ ASSESSING THE ALIGNMENT OF AUDIO REPRESENTATIONS WITH TIMBRE SIMILARITY RATINGS 
 
 EVALUATING SOUND SIMILARITY METRICS FOR DIFFERENTIABLE, ITERATIVE SOUND-MATCHING (Salimi et al., 2025) - https://arxiv.org/pdf/2506.22628
 
-</p><label>Evidence link <input class="evidence-link" type="url" placeholder="https://…" aria-label="Decision evidence link" value="https://github.com/tfelde/capstone_asd_research/blob/main/notebooks/capstone_sound_similarity_metrics.ipynb"></label><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/notebooks/capstone_sound_similarity_metrics.ipynb">Open evidence</a></p></div><h3>What it cost me</h3><p contenteditable="plaintext-only" aria-label="Trade-off">This choice cost time to gather different candidate metrics from a literature review, prepare and conduct a listening test on a substantial number of pairs of sounds, and analysis of each candidate metric.
+PERCEPTUAL–NEURAL–PHYSICAL SOUND MATCHING (Han et al., 2023) - https://arxiv.org/pdf/2301.02886
+
+</p>
+<div class="metric-plots" aria-label="Candidate metric results">
+  <img src="imgs/MFCC_MAE_plot.png"
+       alt="MFCC MAE distances grouped by same and different listening-test responses.">
+  <img src="imgs/Mel-Spectrogram_MAE_plot.png"
+       alt="Mel-spectrogram MAE distances grouped by same and different listening-test responses.">
+  <img src="imgs/multi-scale_log-STFT_plot.png"
+       alt="Multi-scale log-STFT distances grouped by same and different listening-test responses.">
+  <img src="imgs/PCA-32_plot.png"
+       alt="PCA-32 Euclidean distances grouped by same and different listening-test responses.">
+  <img src="imgs/PCA-64_plot.png"
+       alt="PCA-64 Euclidean distances grouped by same and different listening-test responses.">
+</div>
+<label>Evidence link <input class="evidence-link" type="url" placeholder="https://…" aria-label="Decision evidence link" value="https://github.com/tfelde/capstone_asd_research/blob/main/notebooks/capstone_sound_similarity_metrics.ipynb"></label><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/notebooks/capstone_sound_similarity_metrics.ipynb">Open evidence</a></p></div><h3>What it cost me</h3><p contenteditable="plaintext-only" aria-label="Trade-off">This choice cost time to gather different candidate metrics from a literature review, prepare and conduct a listening test on a substantial number of pairs of sounds, and analysis of each candidate metric.
 </p></div></dialog>
-<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p contenteditable="plaintext-only" aria-label="Obstacle or open question evidence">There is still an overlap in distances between "same" and "different" responses, and significant rates of disagreement.</p><label>Evidence link <input class="evidence-link" type="url" placeholder="https://…" aria-label="Obstacle or open question evidence link" value="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/summary_table.png"></label><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/summary_table.png">Open evidence</a></p></div><h3>What it cost me</h3><p contenteditable="plaintext-only" aria-label="Trade-off">More time and work are needed in order to come up with a stronger solution to this problem. Another direction needs to be taken.</p></div></dialog>
+<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p contenteditable="plaintext-only" aria-label="Obstacle or open question evidence">There is still an overlap in distances between "same" and "different" responses, and significant rates of disagreement.</p>
+    <img
+      class="summary-table"
+      src="imgs/summary_table.png"
+      alt="Comparison of six sound similarity metrics showing same agreement, different agreement, balanced agreement, accuracy, and ROC AUC."
+    >
+  <label>Evidence link <input class="evidence-link" type="url" placeholder="https://…" aria-label="Obstacle or open question evidence link" value="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/summary_table.png"></label><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/summary_table.png">Open evidence</a></p></div><h3>What it cost me</h3><p contenteditable="plaintext-only" aria-label="Trade-off">More time and work are needed in order to come up with a stronger solution to this problem. Another direction needs to be taken.</p></div></dialog>
 <script>
 (function(){
 var status=document.getElementById('status'),dirty=false;
